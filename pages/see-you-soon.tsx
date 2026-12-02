@@ -215,9 +215,6 @@ export const SeeYouSoon: FC = () => {
         }}
       >
         <div style={{ textAlign: "center" }}>
-          <div style={{ fontSize: "1.1em", opacity: 0.6, marginBottom: 8 }}>
-            {together ? "Together at last" : "Until we're together"}
-          </div>
           {together ? (
             <div style={{ fontSize: "3em", fontWeight: 700 }}>See you now!</div>
           ) : (
@@ -254,6 +251,9 @@ export const SeeYouSoon: FC = () => {
               ))}
             </div>
           )}
+          <div style={{ fontSize: "1.1em", opacity: 0.6, marginTop: 12 }}>
+            {together ? "together at last" : "until we're together"}
+          </div>
         </div>
 
         {/* Progress bar with figures */}
