@@ -10,6 +10,8 @@ import { ManFigure, WomanFigure } from "@components/Countdown/Figures";
 // them, with localStorage as a fallback for when the bare URL is typed.
 
 const STORAGE_KEY = "see-you-soon";
+const MAN_NAME = "Connor";
+const WOMAN_NAME = "Alexa";
 const MAN_COLOR = "#3b82c4";
 const WOMAN_COLOR = "#e0609a";
 const FIG_H = 120;
@@ -141,6 +143,26 @@ export const SeeYouSoon: FC = () => {
   // Figures ride the leading edge of each fill. At 100% their centres sit a
   // bit less than one body-width apart so the raised arms overlap into a hug.
   const travel = `calc(${progress} * (50% - ${FIG_W * 0.42}px))`;
+  // Names sit centred under each figure, then slide to the outside of it as
+  // the figures meet so the two labels never overlap.
+  const nameShift = 50 + 50 * progress;
+  const nameStyle: React.CSSProperties = {
+    position: "absolute",
+    top: 0,
+    fontSize: "0.95em",
+    fontWeight: 600,
+    whiteSpace: "nowrap",
+    transition: "left 0.8s ease, right 0.8s ease, transform 0.8s ease",
+  };
+
+  // Equal-width columns that wrap into a matching stack on phones.
+  const labelStyle: React.CSSProperties = {
+    display: "flex",
+    flexDirection: "column",
+    gap: 6,
+    width: 240,
+    maxWidth: "100%",
+  };
 
   const inputStyle: React.CSSProperties = {
     background: "transparent",
@@ -151,6 +173,8 @@ export const SeeYouSoon: FC = () => {
     fontFamily: "inherit",
     fontSize: "1em",
     colorScheme: light ? "light" : "dark",
+    boxSizing: "border-box",
+    width: "100%",
   };
 
   return (
@@ -322,10 +346,32 @@ export const SeeYouSoon: FC = () => {
               }}
             />
           </div>
+          <div style={{ position: "relative", height: 22, marginTop: 8 }}>
+            <div
+              style={{
+                ...nameStyle,
+                left: travel,
+                transform: `translateX(-${nameShift}%)`,
+                color: MAN_COLOR,
+              }}
+            >
+              {MAN_NAME}
+            </div>
+            <div
+              style={{
+                ...nameStyle,
+                right: travel,
+                transform: `translateX(${nameShift}%)`,
+                color: WOMAN_COLOR,
+              }}
+            >
+              {WOMAN_NAME}
+            </div>
+          </div>
           <div
             style={{
               textAlign: "center",
-              marginTop: 12,
+              marginTop: 8,
               opacity: 0.55,
               fontSize: "0.9em",
             }}
@@ -342,7 +388,7 @@ export const SeeYouSoon: FC = () => {
             justifyContent: "center",
           }}
         >
-          <label style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+          <label style={labelStyle}>
             <span style={{ fontSize: "0.85em", opacity: 0.6 }}>
               Last together
             </span>
@@ -356,7 +402,7 @@ export const SeeYouSoon: FC = () => {
               style={inputStyle}
             />
           </label>
-          <label style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+          <label style={labelStyle}>
             <span style={{ fontSize: "0.85em", opacity: 0.6 }}>Next visit</span>
             <input
               type="datetime-local"
@@ -374,6 +420,7 @@ export const SeeYouSoon: FC = () => {
             ...inputStyle,
             cursor: "pointer",
             padding: "8px 18px",
+            width: "auto",
             marginTop: -24,
           }}
         >
