@@ -4,6 +4,7 @@ import { NextSeo } from "next-seo";
 import { useRouter } from "next/router";
 import { useTheme } from "next-themes";
 import { ManFigure, WomanFigure } from "@components/Countdown/Figures";
+import { Cat, Dog } from "@components/Countdown/Pets";
 
 // Unlisted page: nothing on the site links here and it is marked noindex.
 // Dates live in the query string (?to=...&from=...) so a shared link carries
@@ -14,8 +15,13 @@ const MAN_NAME = "Connor";
 const WOMAN_NAME = "Alexa";
 const MAN_COLOR = "#3b82c4";
 const WOMAN_COLOR = "#e0609a";
+const PET_COLOR = "#9ca3af";
 const FIG_H = 120;
 const FIG_W = FIG_H / 2;
+const DOG_H = 58;
+const CAT_H = 40;
+// Gap from centre to just outside each figure, where the pets stop.
+const PET_OFFSET = (FIG_W * 0.42) / 2 + FIG_W * 0.45;
 const ARM_REST = 8;
 const ARM_RAISED = 150;
 const ARM_HUG = 105;
@@ -212,12 +218,12 @@ export const SeeYouSoon: FC = () => {
           justifyContent: "center",
           gap: 48,
           padding: "48px 24px",
+          // the dog runs in from off-screen; don't let it add a scrollbar
+          overflowX: "clip",
         }}
       >
         <div style={{ textAlign: "center" }}>
-          {together ? (
-            <div style={{ fontSize: "3em", fontWeight: 700 }}>See you now!</div>
-          ) : (
+          {!together && (
             <div
               className="syn-time"
               style={{
@@ -315,6 +321,30 @@ export const SeeYouSoon: FC = () => {
                 aria-hidden
               >
                 ♥
+              </div>
+            )}
+            {together && (
+              <div
+                style={{
+                  position: "absolute",
+                  bottom: 0,
+                  // just past Alexa's hem, facing the couple
+                  left: `calc(50% + ${PET_OFFSET}px)`,
+                }}
+              >
+                <Dog color={PET_COLOR} height={DOG_H} />
+              </div>
+            )}
+            {together && (
+              <div
+                style={{
+                  position: "absolute",
+                  bottom: 0,
+                  // just outside Connor, facing the couple
+                  right: `calc(50% + ${PET_OFFSET}px)`,
+                }}
+              >
+                <Cat color={PET_COLOR} height={CAT_H} />
               </div>
             )}
           </div>
