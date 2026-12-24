@@ -23,6 +23,11 @@ const ALL_SECTIONS: Section[] = ["projects", "blog", "about"];
 
 type SlideDir = "from-left" | "from-right" | "init";
 
+// Name shrinks from 3.5em to 1.8em, subtitle from 1.1em to 0.7em.
+const NAME_SCALE = 1.8 / 3.5;
+const SUBTITLE_SCALE = 0.7 / 1.1;
+const NAME_EASE = "0.45s cubic-bezier(0.22, 0.61, 0.36, 1)";
+
 // Stack-mode link button — same underline-fill hover as the site's Link component
 const StackBtn = styled.button<{ $color: string }>`
   background: none;
@@ -282,24 +287,45 @@ export const Home: FC<{ posts: any[] }> = ({ posts }) => {
             padding: 0,
             zIndex: 10,
             whiteSpace: "nowrap",
+            // The unscaled layout box is taller than the shrunken name, so only
+            // the visible text (pointerEvents: "auto" below) takes clicks.
+            pointerEvents: "none",
           }}
         >
+          {/*
+            Shrink with transform: scale, not by animating font-size. Safari
+            re-lays out text every frame of a font-size transition and snaps
+            glyphs to whole pixel sizes, so the name visibly stepped and
+            jittered sideways. Scaling keeps the layout fixed at full size and
+            runs on the compositor.
+          */}
           <div
             style={{
-              fontSize: arrangement ? "1.8em" : "3.5em",
+              fontSize: "3.5em",
               fontWeight: 700,
               lineHeight: 1.1,
-              transition: "font-size 0.45s cubic-bezier(0.22, 0.61, 0.36, 1)",
+              transform: arrangement ? `scale(${NAME_SCALE})` : "none",
+              transformOrigin: "top center",
+              transition: `transform ${NAME_EASE}`,
+              pointerEvents: "auto",
             }}
           >
             Connor Pawar
           </div>
           <div
             style={{
-              fontSize: arrangement ? "0.7em" : "1.1em",
+              fontSize: "1.1em",
               opacity: 0.55,
               marginTop: "4px",
-              transition: "font-size 0.45s cubic-bezier(0.22, 0.61, 0.36, 1)",
+              // The name's layout box stays full height, so pull the subtitle
+              // up by the height the name loses: 3.5em × 1.1 × (1 − 1.8/3.5)
+              // of the button's font, which is 1.7em of the subtitle's own.
+              transform: arrangement
+                ? `translateY(-1.7em) scale(${SUBTITLE_SCALE})`
+                : "none",
+              transformOrigin: "top center",
+              transition: `transform ${NAME_EASE}`,
+              pointerEvents: "auto",
             }}
           >
             Fullstack Software Engineer
