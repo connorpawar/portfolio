@@ -8,7 +8,20 @@ export interface ColorModeProviderProps extends ThemeProviderProps {}
 
 export function ColorModeProvider(props: ColorModeProviderProps) {
   return (
-    <ThemeProvider attribute="class" disableTransitionOnChange {...props} />
+    // The site is dark-only. forcedTheme sets the <html> class, but next-themes
+    // still reports resolvedTheme from localStorage / the OS, so components
+    // branching on resolvedTheme would render light styles for anyone who had
+    // picked light before. A fresh storageKey with no system detection makes
+    // resolvedTheme always "dark" too.
+    <ThemeProvider
+      attribute="class"
+      disableTransitionOnChange
+      forcedTheme="dark"
+      defaultTheme="dark"
+      enableSystem={false}
+      storageKey="theme-dark-only"
+      {...props}
+    />
   );
 }
 
